@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EventIndia – All Events. All India. One Place.</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <span class="logo-event">Event</span><span class="logo-india">India</span>
+      <small>All Events. All India. One Place.</small>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" onclick="showPage('events')" class="nav-link" data-page="events">Events</a></li>
+      <li class="dropdown">
+        <a href="#" class="nav-link">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="#" onclick="filterByCategory('Health')">🏥 Health</a>
+          <a href="#" onclick="filterByCategory('Food & Bev')">🍽️ Food & Bev</a>
+          <a href="#" onclick="filterByCategory('Printer & Publishing')">🖨️ Printer & Publishing</a>
+          <a href="#" onclick="filterByCategory('Packaging')">📦 Packaging</a>
+          <a href="#" onclick="filterByCategory('Medical Devices')">💊 Medical Devices</a>
+          <a href="#" onclick="filterByCategory('Education')">📚 Education</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="showPage('about')" class="nav-link" data-page="about">About Us</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn-login" onclick="showModal('loginModal')">Login</a>
+      <a href="#" class="btn-register" onclick="showModal('registerModal')">Register</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tag">India's #1 Exhibition Platform</p>
+      <h1>Discover India's<br><span class="highlight">Top Events</span></h1>
+      <p class="hero-sub">Find upcoming events in Food & Bev, Printing, Medical, Packaging and more across India.</p>
+      <div class="search-bar">
+        <input type="text" id="heroSearch" placeholder="Search events, categories..." />
+        <select id="heroCity">
+          <option value="">City</option>
+          <option>New Delhi</option>
+          <option>Mumbai</option>
+          <option>Bangalore</option>
+          <option>Hyderabad</option>
+          <option>Chennai</option>
+        </select>
+        <select id="heroState">
+          <option value="">State</option>
+          <option>Delhi</option>
+          <option>Maharashtra</option>
+          <option>Karnataka</option>
+          <option>Telangana</option>
+          <option>Tamil Nadu</option>
+        </select>
+        <input type="date" id="heroDate" />
+        <button onclick="doHeroSearch()">🔍 Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section categories-section">
+    <div class="section-header">
+      <h2>Browse Categories</h2>
+      <a href="#" onclick="showPage('events')" class="view-all">View all categories →</a>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterByCategory('Health')">
+        <div class="cat-icon">🏥</div>
+        <h3>Health</h3>
+        <p>120+ Events</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Food & Bev')">
+        <div class="cat-icon">🍽️</div>
+        <h3>Food & Bev</h3>
+        <p>150+ Events</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Printer & Publishing')">
+        <div class="cat-icon">🖨️</div>
+        <h3>Printer & Publishing</h3>
+        <p>90+ Events</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Packaging')">
+        <div class="cat-icon">📦</div>
+        <h3>Packaging</h3>
+        <p>110+ Events</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Medical Devices')">
+        <div class="cat-icon">💊</div>
+        <h3>Medical Devices</h3>
+        <p>80+ Events</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Education')">
+        <div class="cat-icon">📚</div>
+        <h3>Education</h3>
+        <p>70+ Events</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Upcoming Events</h2>
+      <a href="#" onclick="showPage('events')" class="view-all">View all events →</a>
+    </div>
+    <div class="events-grid" id="homeEventGrid"></div>
+  </section>
+
+  <!-- Exhibitor CTA -->
+  <section class="exhibitor-cta">
+    <div class="cta-content">
+      <span class="cta-icon">🏪</span>
+      <div>
+        <h3>Are you an Exhibitor?</h3>
+        <p>Showcase your brand and connect with the right audience.</p>
+      </div>
+    </div>
+    <button class="btn-cta" onclick="showModal('registerModal')">Request a Booth</button>
+  </section>
+
+</div>
+
+<!-- ===================== PAGE: EVENTS ===================== -->
+<div id="page-events" class="page">
+  <div class="page-inner">
+    <nav class="breadcrumb">Home › Events</nav>
+    <h2 class="page-title">Events</h2>
+    <div class="filters-bar">
+      <input type="text" id="eventsSearch" placeholder="🔍 Search events..." oninput="renderEvents()" />
+      <select id="filterCity" onchange="renderEvents()">
+        <option value="">City</option>
+        <option>New Delhi</option>
+        <option>Mumbai</option>
+        <option>Bangalore</option>
+        <option>Hyderabad</option>
+      </select>
+      <select id="filterState" onchange="renderEvents()">
+        <option value="">State</option>
+        <option>Delhi</option>
+        <option>Maharashtra</option>
+        <option>Karnataka</option>
+        <option>Telangana</option>
+      </select>
+      <input type="date" id="filterDate" onchange="renderEvents()" />
+      <select id="filterCategory" onchange="renderEvents()">
+        <option value="">Category</option>
+        <option>Health</option>
+        <option>Food & Bev</option>
+        <option>Printer & Publishing</option>
+        <option>Packaging</option>
+        <option>Medical Devices</option>
+        <option>Education</option>
+      </select>
+      <button onclick="clearFilters()">Clear Filters</button>
+    </div>
+    <div class="events-list" id="eventsListContainer"></div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: EVENT DETAIL ===================== -->
+<div id="page-detail" class="page">
+  <div class="page-inner">
+    <nav class="breadcrumb" id="detailBreadcrumb">Home › Events › Event</nav>
+    <div class="detail-layout" id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: ABOUT ===================== -->
+<div id="page-about" class="page">
+  <div class="page-inner about-page">
+    <h2>About EventIndia</h2>
+    <p>EventIndia is India's largest exhibition and trade fair discovery platform. We connect exhibitors, visitors, and organizers across every industry — from Health & Medical to Food & Bev, Printing, Packaging, and beyond.</p>
+    <div class="about-stats">
+      <div><strong>500+</strong><span>Events Listed</span></div>
+      <div><strong>1200+</strong><span>Exhibitors</span></div>
+      <div><strong>2M+</strong><span>Annual Visitors</span></div>
+      <div><strong>28</strong><span>States Covered</span></div>
+    </div>
+    <h3>Our Mission</h3>
+    <p>To make India's trade fair ecosystem accessible, transparent, and digital — so every business can find the right platform to grow.</p>
+    <h3>Color Theme</h3>
+    <p>Our identity draws from the <strong>Indian Flag</strong> — Saffron, White, Green, and Navy Blue — representing energy, purity, growth, and trust.</p>
+    <div class="color-swatches">
+      <div style="background:#FF6600"><span>Saffron</span></div>
+      <div style="background:#138808"><span>Green</span></div>
+      <div style="background:#000080"><span>Navy Blue</span></div>
+      <div style="background:#f5f5f5;color:#333"><span>White</span></div>
+    </div>
+    <h3>Monetization</h3>
+    <p>EventIndia operates on a commission model — we charge a small forwarding fee for every successful booth request made through our platform.</p>
+  </div>
+</div>
+
+<!-- ===================== PAGE: CONTACT ===================== -->
+<div id="page-contact" class="page">
+  <div class="page-inner contact-page">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>📍 India Expo Centre, Greater Noida, UP</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ hello@eventindia.in</p>
+        <p>🌐 www.eventindia.in</p>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Email Address" />
+        <textarea placeholder="Your message..."></textarea>
+        <button onclick="alert('Message sent! We will get back to you soon.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: USER DASHBOARD ===================== -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">EventIndia</div>
+      <p class="sidebar-role">EXHIBITOR PANEL</p>
+      <ul>
+        <li class="active" onclick="switchTab('dash-home')">📊 Dashboard</li>
+        <li onclick="switchTab('dash-requests')">📋 My Requests</li>
+        <li onclick="switchTab('dash-events')">📅 My Events</li>
+        <li onclick="switchTab('dash-profile')">👤 Profile</li>
+        <li onclick="switchTab('dash-messages')">💬 Messages</li>
+        <li onclick="logoutUser()">🚪 Logout</li>
+      </ul>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <h3 id="dashWelcome">Welcome back, ABC Medical Pvt. Ltd.</h3>
+        <button class="bell">🔔</button>
+      </div>
+
+      <div id="dash-home" class="tab-content active">
+        <div class="kpi-row">
+          <div class="kpi"><span id="kpiSubmitted">2</span><p>Requests Submitted</p></div>
+          <div class="kpi green"><span id="kpiApproved">1</span><p>Approved</p></div>
+          <div class="kpi amber"><span id="kpiPending">1</span><p>Pending</p></div>
+          <div class="kpi red"><span id="kpiRejected">0</span><p>Rejected</p></div>
+        </div>
+        <h4>My Requests</h4>
+        <table class="dash-table" id="myRequestsTable"></table>
+      </div>
+
+      <div id="dash-requests" class="tab-content">
+        <h4>All Booth Requests</h4>
+        <table class="dash-table" id="allRequestsTable"></table>
+      </div>
+
+      <div id="dash-events" class="tab-content">
+        <h4>Browse & Register for Events</h4>
+        <div class="events-grid" id="dashEventsGrid"></div>
+      </div>
+
+      <div id="dash-profile" class="tab-content">
+        <h4>My Profile</h4>
+        <div class="profile-form">
+          <label>Full Name<input id="profileName" type="text" value="ABC Medical Pvt. Ltd." /></label>
+          <label>Email<input id="profileEmail" type="email" value="abc@medical.in" /></label>
+          <label>Company<input id="profileCompany" type="text" value="ABC Medical Pvt. Ltd." /></label>
+          <button onclick="alert('Profile updated!')">Save Changes</button>
+        </div>
+      </div>
+
+      <div id="dash-messages" class="tab-content">
+        <h4>Messages</h4>
+        <p class="empty-state">No messages yet. Start by requesting a booth!</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================== PAGE: ADMIN ===================== -->
+<div id="page-admin" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar admin-sidebar">
+      <div class="sidebar-brand">AdminIndia</div>
+      <p class="sidebar-role">ADMIN PANEL</p>
+      <ul>
+        <li class="active" onclick="switchAdminTab('admin-dash')">📊 Dashboard</li>
+        <li onclick="switchAdminTab('admin-events')">📅 Events</li>
+        <li onclick="switchAdminTab('admin-exhibitors')">🏪 Exhibitors</li>
+        <li onclick="switchAdminTab('admin-requests')">📋 Requests</li>
+        <li onclick="switchAdminTab('admin-users')">👥 Users</li>
+        <li onclick="logoutUser()">🚪 Logout</li>
+      </ul>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <h3>Admin Dashboard</h3>
+      </div>
+
+      <div id="admin-dash" class="tab-content active">
+        <div class="kpi-row">
+          <div class="kpi"><span>256</span><p>Total Events</p></div>
+          <div class="kpi green"><span>153</span><p>Total Exhibitors</p></div>
+          <div class="kpi amber"><span id="adminPending">2</span><p>Pending Requests</p></div>
+          <div class="kpi blue"><span>23</span><p>Completed Events</p></div>
+        </div>
+        <h4>Recent Booth Requests</h4>
+        <table class="dash-table" id="adminRequestsTable"></table>
+      </div>
+
+      <div id="admin-events" class="tab-content">
+        <div class="tab-header-row">
+          <h4>All Events</h4>
+          <button onclick="showModal('addEventModal')" class="btn-add">+ Add Event</button>
+        </div>
+        <table class="dash-table" id="adminEventsTable"></table>
+      </div>
+
+      <div id="admin-exhibitors" class="tab-content">
+        <h4>All Exhibitors</h4>
+        <table class="dash-table" id="adminExhibitorsTable"></table>
+      </div>
+
+      <div id="admin-requests" class="tab-content">
+        <h4>All Booth Requests</h4>
+        <table class="dash-table" id="adminAllRequestsTable"></table>
+      </div>
+
+      <div id="admin-users" class="tab-content">
+        <h4>All Users</h4>
+        <table class="dash-table" id="adminUsersTable"></table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h3>Welcome Back!</h3>
+    <p class="modal-sub">Please login to your account</p>
+    <div class="form-group">
+      <label>Username or Email</label>
+      <input type="text" id="loginUsername" placeholder="Enter your email or username" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" />
+    </div>
+    <div class="form-row">
+      <a href="#" class="link-small" onclick="alert('Password reset link sent!')">Forgot Password?</a>
+    </div>
+    <button class="btn-full" onclick="doLogin()">Login</button>
+    <p class="modal-footer">Don't have an account? <a href="#" onclick="switchModal('loginModal','registerModal')">Register</a></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h3>Create an Account</h3>
+    <p class="modal-sub">Join us and showcase your brand</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Enter full name" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="Enter email" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPassword" placeholder="Create password" />
+    </div>
+    <div class="form-group">
+      <label>Company Name</label>
+      <input type="text" id="regCompany" placeholder="Enter company name" />
+    </div>
+    <div class="form-group">
+      <label>Account Type</label>
+      <select id="regRole">
+        <option value="user">Visitor</option>
+        <option value="exhibitor">Exhibitor</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <button class="btn-full" onclick="doRegister()">Register</button>
+    <p class="modal-footer">Already have an account? <a href="#" onclick="switchModal('registerModal','loginModal')">Login</a></p>
+  </div>
+</div>
+
+<!-- Add Event Modal (Admin) -->
+<div class="modal-overlay" id="addEventModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('addEventModal')">✕</button>
+    <h3>Add New Event</h3>
+    <div class="form-group"><label>Event Name</label><input type="text" id="newEventName" placeholder="Event name" /></div>
+    <div class="form-row-2">
+      <div class="form-group"><label>Date</label><input type="date" id="newEventDate" /></div>
+      <div class="form-group"><label>Category</label>
+        <select id="newEventCat">
+          <option>Health</option><option>Food & Bev</option><option>Printer & Publishing</option>
+          <option>Packaging</option><option>Medical Devices</option><option>Education</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Location</label><input type="text" id="newEventLocation" placeholder="Venue, City" /></div>
+    <div class="form-group"><label>About</label><textarea id="newEventAbout" placeholder="Event description..."></textarea></div>
+    <div class="form-group"><label>Tags (comma separated)</label><input type="text" id="newEventTags" placeholder="Healthcare, Medical Equipment" /></div>
+    <button class="btn-full" onclick="addEvent()">Add Event</button>
+  </div>
+</div>
+
+<!-- Booth Request Modal -->
+<div class="modal-overlay" id="boothModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('boothModal')">✕</button>
+    <h3>Request a Booth</h3>
+    <p class="modal-sub" id="boothEventName">Event: India Health Expo 2024</p>
+    <div class="form-group"><label>Company Name</label><input type="text" id="boothCompany" placeholder="Your company name" /></div>
+    <div class="form-group"><label>Contact Email</label><input type="email" id="boothEmail" placeholder="Your email" /></div>
+    <div class="form-group"><label>Booth Size</label>
+      <select id="boothSize"><option>3x3m</option><option>6x3m</option><option>9x3m</option><option>Custom</option></select>
+    </div>
+    <div class="form-group"><label>Message</label><textarea id="boothMessage" placeholder="Any special requirements..."></textarea></div>
+    <button class="btn-full" onclick="submitBoothRequest()">Submit Request</button>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><span class="logo-event">Event</span><span class="logo-india">India</span></div>
+      <p>All Events. All India. One Place.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('events')">Events</a></li>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#" onclick="filterByCategory('Health')">Health</a></li>
+        <li><a href="#" onclick="filterByCategory('Food & Bev')">Food & Bev</a></li>
+        <li><a href="#" onclick="filterByCategory('Packaging')">Packaging</a></li>
+        <li><a href="#" onclick="filterByCategory('Education')">Education</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="social-row">
+        <a href="#">📘</a><a href="#">🐦</a><a href="#">📸</a><a href="#">💼</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 EventIndia. All rights reserved. | Commission-based platform for exhibition discovery.</div>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
